@@ -8,7 +8,7 @@ clear
 
 banner "Chainguard continually rebuilds the latest version for each supported release track."
 pe "chainctl package versions list python --show-active"
-pe "chainctl image list --parent=${ORGANIZATION} --repo=python --updated-within=72h"
+pe "chainctl image list --parent=${ORGANIZATION} --repo=python --updated-within=72h -o table"
 
 banner "Therefore, the tags we produce are highly mutable. Even for very specific tags."
 pe "chainctl image history --parent=${ORGANIZATION} python:3.13.3-r2"
