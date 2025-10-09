@@ -10,6 +10,8 @@ if kind get clusters | grep -q nginx; then
   kind delete cluster --name=nginx
 fi
 
+kind create cluster --name nginx
+
 clear
 
 banner "Let's start a simple webserver container."
@@ -31,7 +33,6 @@ pe "cdebug exec -it --rm webserver"
 pe "cdebug exec -it --rm --privileged webserver"
 
 banner "Let's run nginx in Kubernetes."
-pe "kind create cluster --name=nginx"
 pe "kubectl run nginx --image=cgr.dev/chainguard/nginx --port=8080"
 pe "kubectl wait pod/nginx --for=condition=Ready --timeout=60s"
 pe "kubectl get pods"

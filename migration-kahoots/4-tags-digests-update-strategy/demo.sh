@@ -17,8 +17,8 @@ pe "DIGEST_OLD=\$(chainctl image history --parent=${ORGANIZATION} python:3.13.3-
 pe "chainctl image diff cgr.dev/${ORGANIZATION}/python@\${DIGEST_OLD} cgr.dev/${ORGANIZATION}/python@\${DIGEST_NEW} | jq -r ."
 
 banner "The digest is the sha256 checksum of the manifest/index."
-pe "crane manifest cgr.dev/${ORGANIZATION}/python:3.13.3-r2"
-pe "echo"
+pe "crane manifest cgr.dev/${ORGANIZATION}/python:3.13.3-r2 | jq -r ."
+pe "crane manifest --platform=linux/amd64 cgr.dev/${ORGANIZATION}/python:3.13.3-r2 | jq -r ."
 pe "crane manifest cgr.dev/${ORGANIZATION}/python:3.13.3-r2 | sha256sum"
 
 banner "You can see the digest when you pull an image."
